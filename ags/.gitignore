@@ -5,3 +5,9 @@ node_modules/
 .agents/
 CLAUDE.md
 skill-lock.json
+
+../.claude/
+../.claude-*/
+../.agents/
+../CLAUDE.md
+../skill-lock.json
