@@ -3,8 +3,8 @@ node_modules/
 .claude/
 .claude-*/
 .agents/
-CLAUDE.md
-skill-lock.json
+./CLAUDE.md
+./skill-lock.json
 
 ../.claude/
 ../.claude-*/
