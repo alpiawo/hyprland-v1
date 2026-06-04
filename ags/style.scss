@@ -1,12 +1,11 @@
-$background: #1a1b26;
-$foreground: #a9b1d6;
-$black: #32344a;
-$red: #f7768e;
-$green: #9ece6a;
-$yellow: #e0af68;
-$blue: #7aa2f7;
-$magenta: #bb9af7;
+$background: #10131e;
+$foreground: #d8dee9;
+$panel: rgba(16, 19, 30, 0.72);
+$panel-border: rgba(255, 255, 255, 0.08);
+$panel-shadow: rgba(0, 0, 0, 0.30);
+$muted: #98a4c7;
 $cyan: #7dcfff;
+$magenta: #bb9af7;
 $white: #d8dee9;
 
 * {
@@ -20,54 +19,80 @@ $white: #d8dee9;
 
 .bar-container {
     padding: 10px 0;
-    min-height: 72px;
+    min-height: 76px;
+    justify-content: center;
 }
 
 .bar-island {
-    background-color: rgba(26, 27, 38, 0.78);
-    border: 1px solid rgba(164, 178, 215, 0.14);
+    position: relative;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: $panel;
+    border: 1px solid $panel-border;
     border-radius: 999px;
-    padding: 14px 18px;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.22);
-    min-width: 480px;
+    padding: 14px 24px;
+    box-shadow: 0 32px 80px $panel-shadow;
+    backdrop-filter: blur(22px);
+    min-width: 520px;
+    max-width: 92%;
+    margin: 0 auto;
 }
 
 .bar-island-left,
 .bar-island-center,
 .bar-island-right {
+    display: flex;
+    align-items: center;
     padding: 0 8px;
 }
 
 .bar-island-left {
-    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 120px;
 }
 
-.bar-island-center,
+.bar-island-center {
+    flex: 1;
+    justify-content: center;
+    gap: 12px;
+}
+
 .bar-island-right {
-    margin: 0;
+    justify-content: flex-end;
 }
 
 .bar-time {
     font-size: 1.1rem;
     font-weight: 700;
     color: $white;
+    letter-spacing: 0.02em;
 }
 
 .bar-date {
-    font-size: 0.82rem;
-    color: $magenta;
+    font-size: 0.78rem;
+    color: $muted;
+    margin-top: 3px;
 }
 
 .island-module {
-    background: rgba(50, 52, 74, 0.38);
-    border: 1px solid rgba(164, 178, 215, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(33, 37, 57, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 10px 14px;
     color: $foreground;
+    transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
 }
 
 .island-module:hover {
-    background: rgba(50, 52, 74, 0.55);
+    background: rgba(33, 37, 57, 0.82);
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 .module-icon {
@@ -76,6 +101,15 @@ $white: #d8dee9;
 }
 
 .module-text {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: $foreground;
+}
+
+.bar-island::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(124, 140, 255, 0.04);
+    pointer-events: none;
 }
