@@ -1,0 +1,81 @@
+$background: #1a1b26;
+$foreground: #a9b1d6;
+$black: #32344a;
+$red: #f7768e;
+$green: #9ece6a;
+$yellow: #e0af68;
+$blue: #7aa2f7;
+$magenta: #bb9af7;
+$cyan: #7dcfff;
+$white: #d8dee9;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+}
+
+.StatusBar {
+    background-color: transparent;
+    color: $foreground;
+}
+
+.bar-container {
+    padding: 10px 0;
+    min-height: 72px;
+}
+
+.bar-island {
+    background-color: rgba(26, 27, 38, 0.78);
+    border: 1px solid rgba(164, 178, 215, 0.14);
+    border-radius: 999px;
+    padding: 14px 18px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.22);
+    min-width: 480px;
+}
+
+.bar-island-left,
+.bar-island-center,
+.bar-island-right {
+    padding: 0 8px;
+}
+
+.bar-island-left {
+    margin: 0;
+}
+
+.bar-island-center,
+.bar-island-right {
+    margin: 0;
+}
+
+.bar-time {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $white;
+}
+
+.bar-date {
+    font-size: 0.82rem;
+    color: $magenta;
+}
+
+.island-module {
+    background: rgba(50, 52, 74, 0.38);
+    border: 1px solid rgba(164, 178, 215, 0.1);
+    border-radius: 999px;
+    padding: 6px 12px;
+    color: $foreground;
+}
+
+.island-module:hover {
+    background: rgba(50, 52, 74, 0.55);
+}
+
+.module-icon {
+    font-size: 1rem;
+    color: $cyan;
+}
+
+.module-text {
+    font-size: 0.82rem;
+    color: $foreground;
+}
